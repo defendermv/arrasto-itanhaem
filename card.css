@@ -43,3 +43,13 @@ body{background:#060d1c;color:#fff;font-family:system-ui,"Segoe UI",Roboto,Arial
 .c6{background:var(--c-temp)}
 .arrow{display:inline-block;vertical-align:middle;margin-right:8px}
 .foot{position:absolute;left:52px;right:52px;bottom:34px;font-size:23px;opacity:.8;text-align:center}
+
+/* ---------- versão horizontal (computador): card 2400×1000, esquerda = clima + veredito, direita = 3×2 blocos ---------- */
+body.desk .card{width:2400px;height:1000px}
+body.desk .wrap{padding:56px 52px 96px;display:grid;grid-template-columns:860px 1fr;grid-template-rows:360px auto 1fr;column-gap:56px;align-content:stretch}
+body.desk .head{grid-column:1;grid-row:1}
+body.desk .verdict{grid-column:1;grid-row:2;margin-top:40px}
+body.desk .sect{grid-column:1;grid-row:3;align-self:end;margin:0 4px}
+body.desk .grid{grid-column:2;grid-row:1/4;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;margin-top:52px;gap:70px 30px}
+body.desk .blk{height:auto}
+body.desk .blk .lab{white-space:nowrap;font-size:22px;letter-spacing:.5px}

@@ -1,5 +1,5 @@
 .app{max-width:1080px;margin:0 auto}
-.top{padding:14px 14px 10px;position:sticky;top:0;z-index:5;background:rgba(6,13,28,.92);backdrop-filter:blur(8px)}
+.top{padding:14px 14px 10px;background:var(--bg-page)}  /* sobe junto com a página (não fica preso no topo) */
 .ttl{font-size:18px;font-weight:800;margin-bottom:10px}
 .ctl{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .ctl label{display:flex;flex-direction:column;font-size:12px;opacity:.85;gap:4px}
@@ -28,3 +28,17 @@
 .schip span{font-weight:700;opacity:.95}
 .sinfo{font-size:15px;line-height:1.4;opacity:.95}.sinfo b{font-weight:800}
 [hidden]{display:none!important}
+
+.sharebar{padding:6px 14px 40px;text-align:center}
+.share{width:100%;max-width:420px;background:linear-gradient(120deg,#25d366,#128c7e);color:#fff;border:0;border-radius:18px;padding:16px 18px;font-size:18px;font-weight:800;box-shadow:0 12px 30px rgba(18,140,126,.35)}
+.share:disabled{opacity:.6}
+.sharebar small{display:block;margin-top:8px;font-size:12px;opacity:.7}
+
+body.desk .app{max-width:1700px}
+body.desk .semana{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px;align-items:stretch}
+body.desk .semana .sem-top,body.desk .semana .sem-note{grid-column:1/-1}
+body.desk .srow{margin-bottom:0}
+body.desk .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px}
+body.desk .top .ttl{width:100%;margin-bottom:0}
+body.desk .tabs{margin-bottom:0;width:260px}
+body.desk .msg,body.desk .manual{width:100%}

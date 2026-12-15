@@ -169,16 +169,19 @@
     $("d_chuva").className = "dot " + dot(lv.chuva);
     $("temp_sub").innerHTML = `${sea >= 23 ? "Água morna" : "Água fria"}<br>${TEMAS[th].txt}`;
     $("foot").textContent = `Previsão de modelo (Open-Meteo) · maré: ${est ? "estimada" : "tabuademares.com"} · confira na praia antes de entrar`;
-    card.hidden = false;
+    card.hidden = false; $("sharebar").hidden = false;
     return { est };
   }
 
   /* ---------- escala do card (1080 px de largura → tela do celular) ---------- */
   function escalar() {
     const card = $("card"), stage = $("stage");
-    const s = Math.min(1, stage.clientWidth / 1080);
+    const desk = window.innerWidth >= 900;           // computador: card horizontal
+    document.body.classList.toggle("desk", desk);
+    const W = desk ? 2400 : 1080, H = desk ? 1000 : 2050;
+    const s = Math.min(1, stage.clientWidth / W);
     card.style.transform = `scale(${s})`;
-    stage.style.height = card.hidden ? "0" : `${2050 * s}px`;
+    stage.style.height = card.hidden ? "0" : `${H * s}px`;
   }
   window.addEventListener("resize", escalar);
 
@@ -203,7 +206,7 @@
       escalar();
       history.replaceState(null, "", `?d=${iso}&h=${h}`);
     } catch (e) {
-      $("card").hidden = true; escalar();
+      $("card").hidden = true; $("sharebar").hidden = true; escalar();
       msg.className = "msg err";
       msg.textContent = `Não consegui buscar a previsão (${e.message}). A consulta vai de hoje até 7 dias à frente. Confira a internet e o dia escolhido.`;
     }
@@ -253,7 +256,7 @@
       box.querySelectorAll("button.srow").forEach((b) => b.addEventListener("click", () => {
         $("date").value = b.dataset.iso; $("hour").value = String(H_SEMANA); aba("dia");
       }));
-      msg.textContent = "";
+      msg.textContent = ""; $("sharebar").hidden = false;
     } catch (e) {
       box.innerHTML = ""; msg.className = "msg err";
       msg.textContent = `Não consegui buscar a semana (${e.message}). Confira a internet.`;
@@ -262,11 +265,43 @@
   function aba(qual) {
     const dia = qual === "dia";
     $("tab-dia").classList.toggle("on", dia); $("tab-sem").classList.toggle("on", !dia);
-    $("f").hidden = !dia; $("stage").hidden = !dia; $("semana").hidden = dia;
+    $("f").hidden = !dia; $("stage").hidden = !dia; $("semana").hidden = dia; $("sharebar").hidden = true;
     if (dia) ver(); else { $("manual").hidden = true; $("card").hidden || 0; verSemana(); }
   }
   $("tab-dia").addEventListener("click", () => aba("dia"));
   $("tab-sem").addEventListener("click", () => aba("sem"));
+
+
+  /* ---------- compartilhar: gera o print (PNG) e abre o compartilhamento do celular ---------- */
+  async function compartilhar() {
+    const btn = $("share"), dia = $("tab-dia").classList.contains("on");
+    const rotulo = btn.textContent;
+    btn.disabled = true; btn.textContent = "Gerando imagem…";
+    const card = $("card"), antes = card.style.transform;
+    try {
+      let blob;
+      if (dia) {                       // o card é escalado por CSS; tira a escala só durante a captura
+        card.style.transform = "none";
+        blob = await htmlToImage.toBlob(card, { pixelRatio: 1, width: card.offsetWidth, height: card.offsetHeight });
+      } else {
+        blob = await htmlToImage.toBlob($("semana"), { pixelRatio: 2, backgroundColor: "#060d1c" });
+      }
+      const iso = $("date").value, h = $("hour").value;
+      const nome = dia ? `arrasto-${iso}-${pad(h)}h.png` : `arrasto-semana-${hoje()}.png`;
+      const file = new File([blob], nome, { type: "image/png" });
+      const texto = dia ? `Arrasto em Itanhaém — ${$("dateLbl").textContent}, ${$("window").textContent}: ${$("vtitle").textContent}` : "Arrasto em Itanhaém — resumo da semana";
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: texto });
+      } else {                         // computador / navegador sem compartilhar arquivo: baixa o PNG
+        const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = nome; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        $("sharehint").textContent = "Imagem baixada. Envie pelo WhatsApp a partir dos seus arquivos.";
+      }
+    } catch (e) {
+      if (e.name !== "AbortError") $("sharehint").textContent = `Não consegui gerar a imagem (${e.message || e.name}). Tire um print da tela.`;
+    } finally { card.style.transform = antes; btn.disabled = false; btn.textContent = rotulo; }
+  }
+  $("share").addEventListener("click", compartilhar);
 
   $("f").addEventListener("submit", (e) => { e.preventDefault(); ver(); });
 
