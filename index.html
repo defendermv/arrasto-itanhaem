@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arrasto · Itanhaém</title>
+<meta name="theme-color" content="#0a1224">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="card.css"><link rel="stylesheet" href="app.css"></head><body>
+<div class="app">
+ <header class="top">
+  <div class="ttl">🎣 Arrasto · Itanhaém</div>
+  <div class="tabs"><button type="button" id="tab-dia" class="on">Dia</button><button type="button" id="tab-sem">Semana</button></div>
+  <form id="f" class="ctl">
+   <label>Dia<input type="date" id="date" required></label>
+   <label>Hora<select id="hour"></select></label>
+   <button type="submit">Ver condições</button>
+  </form>
+  <div id="manual" class="manual" hidden>
+   <div>Maré deste dia não está salva no app. Digite da tábua (opcional), ex.: <code>06:34=1.1,11:15=0.6,20:37=0.9</code></div>
+   <input id="mares" placeholder="HH:MM=altura, HH:MM=altura, ...">
+  </div>
+  <div id="msg" class="msg"></div>
+ </header>
+ <div id="semana" class="semana" hidden></div>
+ <div id="stage" class="stage"><div class="card" id="card" hidden>
+  <div class="bg"></div><div class="shade"></div>
+  <div class="bub" style="left:880px;top:430px;width:60px;height:60px;background:#5ab8ff"></div>
+  <div class="bub" style="left:40px;top:1250px;width:90px;height:90px;background:#7a8cff"></div>
+  <div class="bub" style="left:930px;top:1500px;width:70px;height:70px;background:#b58cff"></div>
+  <div class="wrap">
+   <div class="glass head">
+    <img class="ic" id="hdr_icon" src="assets/ic_chuva.png" alt="">
+    <div class="temp"><span id="air"></span><sup>°</sup></div>
+    <div class="cond" id="cond"></div>
+    <div class="r"><div class="time" id="time"></div><div class="date" id="dateLbl"></div><div class="loc">Itanhaém, SP</div></div>
+   </div>
+   <div class="verdict" id="verdict"><div class="chk" id="vmark"></div><div><div class="t1" id="vtitle"></div><div class="t2" id="vsub"></div></div></div>
+   <div class="sect"><span>Janela do arrasto</span><span id="window"></span></div>
+   <div class="grid">
+    <div class="glass blk c1"><img class="ic" src="assets/ic_mare.png" alt=""><div class="lab">Maré</div><div class="dot" id="d_mare"></div>
+     <div class="big" id="mare_big"></div><div class="sub" id="mare_sub"></div>
+     <svg class="deco" viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 80 C40 70 60 30 100 40 S160 20 200 10 V100 H0Z" fill="url(#g1)"/></svg></div>
+    <div class="glass blk c2"><img class="ic" src="assets/ic_onda.png" alt=""><div class="lab">Ondas + Swell</div><div class="dot" id="d_onda"></div>
+     <div class="big"><span id="onda_big"></span><small>m</small></div><div class="sub" id="onda_sub"></div>
+     <svg class="deco" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 70 C30 40 60 40 90 65 S150 90 200 40 V100 H0Z" fill="url(#g1)"/></svg></div>
+    <div class="glass blk c3"><img class="ic" src="assets/ic_vento.png" alt=""><div class="lab">Vento</div><div class="dot" id="d_vento"></div>
+     <div class="big"><span id="vento_big"></span><small>km/h</small></div><div class="sub" id="vento_sub"></div>
+     <svg class="deco" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 60 C40 20 70 80 110 50 S170 30 200 60 V100 H0Z" fill="url(#g1)"/></svg></div>
+    <div class="glass blk c4"><img class="ic" src="assets/ic_corrente.png" alt=""><div class="lab">Correnteza</div><div class="dot" id="d_corr"></div>
+     <div class="big"><span id="corr_big"></span><small>km/h</small></div>
+     <svg class="arrow" id="corr_arrow" width="120" height="120" viewBox="0 0 100 100" style="position:absolute;right:30px;top:98px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))"><path d="M50 6 L84 50 H62 V94 H38 V50 H16Z" fill="#fff"/></svg>
+     <div class="sub" id="corr_sub"></div>
+     <svg class="deco" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 50 C50 90 90 10 140 50 S190 60 200 30 V100 H0Z" fill="url(#g1)"/></svg></div>
+    <div class="glass blk c5"><img class="ic" src="assets/ic_chuva.png" alt=""><div class="lab">Chuva</div><div class="dot" id="d_chuva"></div>
+     <div class="big"><span id="chuva_big"></span><small>%</small></div><div class="sub" id="chuva_sub"></div>
+     <svg class="deco" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 40 C40 30 80 30 120 50 S180 80 200 70 V100 H0Z" fill="url(#g1)"/></svg></div>
+    <div class="glass blk c6"><img class="ic" src="assets/ic_temp.png" alt=""><div class="lab">Ar / Água</div><div class="dot"></div>
+     <div class="big"><span id="air2"></span>°<small>/ <span id="sea"></span>°</small></div><div class="sub" id="temp_sub"></div>
+     <svg class="deco" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 30 C50 40 100 60 150 70 S190 75 200 80 V100 H0Z" fill="url(#g1)"/></svg></div>
+   </div>
+   <div class="foot" id="foot"></div>
+  </div>
+ </div></div>
+</div>
+
+<script src="app.js"></script>
+</body></html>

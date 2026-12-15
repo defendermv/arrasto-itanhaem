@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design system · Arrasto Itanhaém</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="card.css">
+<style>
+body{background:var(--bg-page);padding:32px 20px 80px;line-height:1.45}
+.ds{max-width:1100px;margin:0 auto}
+.ds h1{font-size:34px;font-weight:800;margin-bottom:6px}
+.ds h2{font-size:22px;font-weight:800;margin:44px 0 6px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.ds p.lead{opacity:.8;max-width:760px;margin-bottom:14px}
+.ds p.note{opacity:.75;font-size:14px;margin-top:8px}
+code{background:#12233f;padding:1px 6px;border-radius:6px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.sw{width:150px}.sw i{display:block;height:64px;border-radius:14px;border:1px solid rgba(255,255,255,.25)}
+.sw b{display:block;font-size:13px;margin-top:6px}.sw span{font-size:12px;opacity:.7}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
+.tcell .scale{width:976px;zoom:.42;margin-bottom:6px}
+.tcell .scale .glass{margin:30px 0 0 14px}
+.tcell small{display:block;font-size:13px;opacity:.85}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
+.icn{background:linear-gradient(135deg,#17305a,#12234a);border-radius:18px;padding:12px;text-align:center;font-size:12px}
+.icn img{width:70px;height:70px;object-fit:contain;display:block;margin:0 auto 6px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid rgba(255,255,255,.12);padding:8px 10px;text-align:left;vertical-align:top}
+th{opacity:.7;font-weight:600}
+.v{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.v .verdict{margin:0;height:150px;zoom:.45;width:976px}
+.ty div{margin-bottom:10px;display:flex;align-items:baseline;gap:16px}.ty em{font-style:normal;font-size:13px;opacity:.7;min-width:230px}
+.sample{width:480px;zoom:.8}.sample .blk{margin-top:60px}
+.dots{display:flex;gap:26px;align-items:center}.dots .dot{width:30px;height:30px;border-radius:50%;background:var(--ok);box-shadow:0 0 16px var(--ok);position:static;display:inline-block;vertical-align:middle;margin-right:8px}
+.dots .dot.y{background:var(--warn);box-shadow:0 0 16px var(--warn)}.dots .dot.r{background:var(--bad);box-shadow:0 0 16px var(--bad)}
+</style></head><body><div class="ds">
+<h1>Design system · Arrasto Itanhaém</h1>
+<p class="lead">Informativo rápido para ler de relance no celular: <b>números grandes</b>, texto pequeno ainda legível, veredito em cor e ícones de vidro que mudam conforme o clima. Todos os valores vêm de <code>tokens.css</code> — mude lá e o site inteiro acompanha.</p>
+
+<h2>1 · Princípios</h2>
+<table>
+<tr><td><b>Número primeiro</b></td><td>O dado da hora escolhida é o maior elemento de cada bloco (100 px na arte). Gráficos são só decoração.</td></tr>
+<tr><td><b>Texto pequeno legível</b></td><td>Nada abaixo de 27 px na arte de 1080 px (≈ 14 px no celular). Texto sempre branco sobre vidro escurecido.</td></tr>
+<tr><td><b>Cor = significado</b></td><td>Verde ok · amarelo atenção · vermelho ruim. Cada tipo de dado tem seu degradê; o cabeçalho muda de cor com o clima.</td></tr>
+<tr><td><b>Vidro sobre a praia</b></td><td>Foto de praia escurecida ao fundo, painéis de vidro fosco, ícones 3D translúcidos que ultrapassam a borda do painel.</td></tr>
+</table>
+
+<h2>2 · Clima → ícone e cor do cabeçalho</h2>
+<p class="lead">O cabeçalho escolhe um dos 8 temas a partir dos dados da hora (função <code>tema()</code> em <code>app.js</code>). O ícone e o degradê trocam juntos.</p>
+<div class="themes" id="themes"></div>
+<table style="margin-top:18px"><tr><th>Tema</th><th>Quando</th><th>Ícone</th></tr>
+<tr><td><code>tempestade</code></td><td>código de tempo ≥ 95 (trovoada)</td><td>ic_w_tempestade</td></tr>
+<tr><td><code>chuva-forte</code></td><td>≥ 5 mm/h ou código 65/82</td><td>ic_w_chuva_forte</td></tr>
+<tr><td><code>chuva</code></td><td>prob. ≥ 50% com chuva prevista, ou código de chuva/garoa</td><td>ic_w_chuva</td></tr>
+<tr><td><code>nublado</code> / <code>noite-nuvem</code></td><td>nuvens ≥ 80% (dia / noite)</td><td>ic_w_nublado / ic_w_lua_nuvem</td></tr>
+<tr><td><code>parcial</code> / <code>noite-nuvem</code></td><td>nuvens 35–80% (dia / noite)</td><td>ic_w_sol_nuvem / ic_w_lua_nuvem</td></tr>
+<tr><td><code>sol</code> / <code>noite</code></td><td>nuvens &lt; 35% (dia / noite — usa <code>is_day</code> do Open-Meteo)</td><td>ic_w_sol / ic_w_lua</td></tr></table>
+
+<h2>3 · Ícones</h2>
+<p class="lead">Gerados no Google Flow, estilo glassmorphism 3D, recortados do fundo preto (PNG com transparência) em <code>assets/</code>.</p>
+<div class="row" style="margin-bottom:10px"><b style="font-size:14px;opacity:.8">Dados</b></div>
+<div class="icons" id="ic-data"></div>
+<div class="row" style="margin:18px 0 10px"><b style="font-size:14px;opacity:.8">Clima (cabeçalho)</b></div>
+<div class="icons" id="ic-wx"></div>
+<p class="note">Para um ícone novo: gere no Flow sobre fundo preto, recorte com o mesmo procedimento (transparência pela luminosidade) e salve como <code>assets/ic_w_&lt;nome&gt;.png</code>; depois registre em <code>TEMAS</code> no <code>app.js</code>.</p>
+
+<h2>4 · Veredito</h2>
+<div class="v">
+ <div><div class="verdict"><div class="chk">✓</div><div><div class="t1">BOM PARA ARRASTAR</div><div class="t2">Mar pequeno, vento fraco e maré subindo</div></div></div></div>
+ <div><div class="verdict warn"><div class="chk">!</div><div><div class="t1">DÁ, MAS COM ATENÇÃO</div><div class="t2">Vento moderado</div></div></div></div>
+ <div><div class="verdict bad"><div class="chk">✕</div><div><div class="t1">NÃO RECOMENDADO</div><div class="t2">Mar grande, vento forte</div></div></div></div>
+</div>
+<table style="margin-top:14px"><tr><th>Dado</th><th>Atenção (amarelo)</th><th>Ruim (vermelho)</th></tr>
+<tr><td>Onda</td><td>&gt; 1,0 m</td><td>&gt; 1,5 m</td></tr>
+<tr><td>Vento / rajada</td><td>&gt; 15 / &gt; 30 km/h</td><td>&gt; 25 / &gt; 40 km/h</td></tr>
+<tr><td>Correnteza</td><td>&gt; 2 km/h</td><td>&gt; 3,5 km/h</td></tr>
+<tr><td>Chuva</td><td>≥ 70% (veredito) · ≥ 50% (só a bolinha)</td><td>≥ 80% e ≥ 2 mm/h</td></tr></table>
+<p class="note">Heurística inicial — ajuste em <code>montar()</code> no <code>app.js</code> e em <code>scripts/build_card.py</code> da skill (mantenha os dois iguais).</p>
+
+<h2>5 · Bloco de dado</h2>
+<p class="lead">Ícone ultrapassando o canto, rótulo, bolinha de status, número grande + unidade, 2 linhas de apoio e um gráfico decorativo em vidro.</p>
+<div class="row" style="align-items:flex-start;gap:30px">
+ <div class="sample"><div class="glass blk c3" style="position:relative"><img class="ic" src="assets/ic_vento.png" alt=""><div class="lab">Vento</div><div class="dot"></div><div class="big">3<small>km/h</small></div><div class="sub">Fraco · de Sul<br>Rajada até 12 km/h</div>
+  <svg class="deco" viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 60 C40 20 70 80 110 50 S170 30 200 60 V100 H0Z" fill="url(#gg)"/></svg></div></div>
+ <div style="flex:1;min-width:260px">
+  <div class="dots" style="font-size:14px;margin-bottom:14px"><span><span class="dot"></span>ok</span><span><span class="dot y"></span>atenção</span><span><span class="dot r"></span>ruim</span></div>
+  <div class="row" id="blk-sw"></div>
+ </div>
+</div>
+
+<h2>6 · Tipografia</h2>
+<div class="ty" id="ty"></div>
+<p class="note">Fonte: <code>system-ui</code> (Segoe UI no Windows, Roboto no Android, SF no iPhone) — sem baixar fontes, carrega instantâneo.</p>
+
+<h2>7 · Forma, espaço e vidro</h2>
+<table>
+<tr><td>Painel de vidro</td><td><code>--r-panel</code> 56 px · borda 2 px branca 28% · blur 22 px · sombra + brilho interno</td></tr>
+<tr><td>Veredito</td><td><code>--r-verdict</code> 44 px · degradê de status · ícone circular branco</td></tr>
+<tr><td>Grade de blocos</td><td>2 colunas · espaço <code>56px 30px</code> · margem da página <code>56px 52px</code></td></tr>
+<tr><td>Fundo</td><td><code>assets/praia.jpg</code> + <code>--shade</code>; bolhas desfocadas coloridas para profundidade</td></tr></table>
+</div>
+<script>
+const css=getComputedStyle(document.documentElement);
+const V=n=>css.getPropertyValue(n).trim();
+const THEMES=[["sol","Céu aberto","w_sol","27","Dia, poucas nuvens"],["parcial","Parcialmente nublado","w_sol_nuvem","27","Dia, nuvens parciais"],["nublado","Céu fechado","w_nublado","27","Dia encoberto"],["chuva","Chuva fraca","w_chuva","25","Pancadas fracas"],["chuva-forte","Chuva forte","w_chuva_forte","23","≥ 5 mm/h"],["tempestade","Tempestade","w_tempestade","24","Trovoada"],["noite","Céu limpo","w_lua","23","Noite, poucas nuvens"],["noite-nuvem","Noite nublada","w_lua_nuvem","24","Noite encoberta"]];
+document.getElementById("themes").innerHTML=THEMES.map(([t,txt,ic,tp,d])=>`<div class="tcell"><div class="scale"><div class="card t-${t}" style="width:976px;height:auto;background:none;overflow:visible"><div class="glass head"><img class="ic" src="assets/ic_${ic}.png" alt=""><div class="temp">${tp}<sup>°</sup></div><div class="cond">${txt}</div><div class="r"><div class="time">18:00</div><div class="date">TER · 15/12</div><div class="loc">Itanhaém, SP</div></div></div></div></div><small><b>${t}</b> — ${d}</small></div>`).join("");
+document.getElementById("ic-data").innerHTML=[["mare","Maré"],["onda","Onda"],["vento","Vento"],["corrente","Correnteza"],["chuva","Chuva"],["temp","Temperatura"]].map(([f,n])=>`<div class="icn"><img src="assets/ic_${f}.png" alt="">${n}<br><code>ic_${f}</code></div>`).join("");
+document.getElementById("ic-wx").innerHTML=THEMES.map(([t,txt,ic])=>`<div class="icn"><img src="assets/ic_${ic}.png" alt="">${txt}<br><code>ic_${ic}</code></div>`).join("");
+const sw=(n,l)=>`<div class="sw"><i style="background:${V(n)}"></i><b>${l}</b><span>${n}</span></div>`;
+document.getElementById("blk-sw").innerHTML=[["--c-mare","Maré"],["--c-onda","Ondas"],["--c-vento","Vento"],["--c-corrente","Correnteza"],["--c-chuva","Chuva"],["--c-temp","Ar/Água"]].map(a=>sw(...a)).join("");
+document.getElementById("ty").innerHTML=[["--fs-hero","Temperatura do cabeçalho","27°",170],["--fs-time","Hora","18:00",84],["--fs-verdict","Veredito","BOM PARA ARRASTAR",56],["--fs-big","Número do bloco","0,7",100],["--fs-title","Título de seção","Janela do arrasto",34],["--fs-body","Texto pequeno (legível)","Swell 0,5 m · ESE · 4 s",30],["--fs-label","Rótulo","ONDAS + SWELL",27],["--fs-foot","Rodapé","Previsão de modelo (Open-Meteo)",23]].map(([v,l,s,px])=>`<div><em>${v} · ${px}px — ${l}</em><span style="font-size:${Math.min(px,64)}px;font-weight:${px>=56?800:600}">${s}</span></div>`).join("");
+</script></body></html>
